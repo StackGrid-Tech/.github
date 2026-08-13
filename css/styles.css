@@ -1,0 +1,364 @@
+:root {
+  --bg: #12160f;
+  --panel: #1b2118;
+  --panel-2: #232b1e;
+  --ink: #eef3e6;
+  --muted: #a3b094;
+  --line: #33402c;
+  --accent: #c4e07a;
+  --accent-ink: #1a220f;
+  --danger: #e07a7a;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --radius: 14px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  height: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background: linear-gradient(180deg, var(--panel) 0%, #151a12 100%);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background:
+    linear-gradient(135deg, #8fb84a 0%, #c4e07a 55%, #5d7a32 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.brand h1 {
+  font-size: 1.35rem;
+}
+
+.brand p,
+.hint,
+.label,
+.credits,
+.dialog-area {
+  color: var(--muted);
+  margin: 0;
+}
+
+.brand p {
+  font-size: 0.88rem;
+}
+
+.search label,
+.basemap span {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.search-row,
+.actions,
+.io,
+.map-toolbar,
+.totals,
+.section-head {
+  display: flex;
+  gap: 8px;
+}
+
+.search-row input,
+#parcel-name,
+select,
+button,
+.file-label {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.search-row {
+  position: relative;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  max-height: 180px;
+}
+
+.search-results button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.search-results button:hover,
+.parcel-list button:hover {
+  background: #2d3726;
+}
+
+.actions {
+  flex-wrap: wrap;
+}
+
+button,
+.file-label {
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: #d7ee9a;
+  font-weight: 650;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+button.danger {
+  color: var(--danger);
+  border-color: #5a3333;
+}
+
+button.active {
+  outline: 2px solid var(--accent);
+}
+
+.hint {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.totals {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  justify-content: space-between;
+}
+
+.totals strong {
+  display: block;
+  font-size: 1.25rem;
+  margin-top: 4px;
+}
+
+.section-head {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 0.95rem;
+}
+
+.io button,
+.file-label {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+}
+
+.file-label input {
+  display: none;
+}
+
+.parcel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.parcel-list .empty {
+  color: var(--muted);
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+.parcel-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.parcel-card header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.parcel-card h3 {
+  font-size: 0.98rem;
+  flex: 1;
+}
+
+.area {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0 10px;
+}
+
+.parcel-card footer {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.parcel-card footer button {
+  font-size: 0.78rem;
+  padding: 6px 8px;
+}
+
+.credits {
+  margin-top: auto;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.credits a {
+  color: var(--accent);
+}
+
+.map-wrap {
+  position: relative;
+  min-height: 0;
+}
+
+#map {
+  height: 100%;
+  background: #0d120c;
+}
+
+.map-toolbar {
+  position: absolute;
+  z-index: 500;
+  top: 14px;
+  right: 14px;
+  align-items: center;
+  background: rgba(27, 33, 24, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+}
+
+.live-area {
+  font-weight: 700;
+  color: var(--accent);
+  padding-right: 6px;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 20px;
+  width: min(420px, 92vw);
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgba(8, 10, 6, 0.55);
+}
+
+#name-form {
+  display: grid;
+  gap: 12px;
+}
+
+#name-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    max-height: 46vh;
+  }
+
+  .map-wrap {
+    min-height: 54vh;
+  }
+}
