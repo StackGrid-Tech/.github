@@ -2,6 +2,16 @@
 
 A small web app for tracing land you own on a free map and seeing the area in hectares.
 
+## Hosted app
+
+Use it here (served from this public GitHub branch):
+
+**https://raw.githack.com/StackGrid-Tech/.github/cursor/land-ownership-map-fe55/index.html**
+
+GitHub Pages is not enabled on this repository (admin access is required). After Pages is turned on in **Settings → Pages** (Deploy from a branch, `/` root), the app can also live at `https://stackgrid-tech.github.io/.github/`.
+
+## Run locally
+
 Open `index.html` in a browser, or serve the folder:
 
 ```bash
